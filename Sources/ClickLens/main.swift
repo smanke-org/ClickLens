@@ -30,6 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let effects = Effects.shared
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        AppPresence.followWindows()
         let mainMenu = AppPresence.mainMenu(appName: AppInfo.name, settingsTitle: "Settings…",
                                             target: self, settings: #selector(showSettings))
         // Right below About in the app menu, where Mac apps keep it.
@@ -281,6 +282,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let url = URL(string: "https://stevemanke.com/") { NSWorkspace.shared.open(url) }
     }
     @objc func showAbout() {
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         AppInfo.showAbout()
     }
